@@ -1,170 +1,72 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>รวมไฟล์ PDF และรูปภาพ (ขนาด A4)</title>
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <style>
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #f4f7f6; 
-            display: flex; justify-content: center; align-items: center; 
-            min-height: 100vh; margin: 0; padding: 20px;
-        }
-        .container { 
-            background-color: white; padding: 30px; border-radius: 12px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 500px; 
-            text-align: center; 
-        }
-        h2 { color: #333; margin-top: 0; }
-        .file-input-wrapper { margin: 20px 0; border: 2px dashed #ccc; padding: 20px; border-radius: 8px; }
-        input[type="file"] { width: 100%; cursor: pointer; }
-        button { 
-            background-color: #007bff; color: white; border: none; padding: 12px 20px; 
-            border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold;
-            width: 100%; transition: background 0.3s; 
-        }
-        button:hover { background-color: #0056b3; }
-        button:disabled { background-color: #cccccc; cursor: not-allowed; }
-        #status { margin-top: 15px; font-weight: bold; font-size: 14px; }
-        .file-list { 
-            text-align: left; margin-bottom: 20px; font-size: 14px; color: #555; 
-            max-height: 150px; overflow-y: auto; background: #f9f9f9; padding: 10px; border-radius: 6px;
-            display: none;
-        }
-        ul { margin: 0; padding-left: 20px; }
-        li { margin-bottom: 5px; }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>แก้ไขไฟล์ สร้างโดย เก้าICT jaaa</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+:root{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;color:#172334;background:#eef2f7}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #d2dbe7;border-radius:9px;padding:9px 12px;background:white;color:#172334}button:hover:not(:disabled){background:#eef4ff}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:#2366d1;color:white;border-color:#2366d1}.primary:hover:not(:disabled){background:#174eab}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;background:white;border-bottom:1px solid #dbe3ee;flex-wrap:wrap}h1{font-size:21px;margin:0}header small{color:#63738b}main{max-width:1600px;margin:auto;padding:18px;display:grid;grid-template-columns:270px minmax(360px,1fr) 260px;gap:16px}.panel{background:white;border:1px solid #dbe3ee;border-radius:13px;padding:15px;min-width:0}.panel h2{font-size:15px;margin:0 0 12px}.toolbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:65vh;overflow:auto;padding:3px}.thumb{border:2px solid transparent;border-radius:9px;background:#f1f5fa;padding:7px;cursor:pointer;position:relative}.thumb.selected{border-color:#2366d1;background:#e9f1ff}.thumb canvas{display:block;width:100%;aspect-ratio:210/297;object-fit:contain;background:white;box-shadow:0 1px 4px #0002}.thumb .name{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:5px}.thumb .index{font-size:11px;font-weight:700}.thumb.dragging{opacity:.4}.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.viewer-wrap{background:#dce4ef;border-radius:9px;min-height:520px;max-height:75vh;overflow:auto;text-align:center;padding:24px}.paper{position:relative;display:inline-block;box-shadow:0 4px 18px #0002;vertical-align:top;background:white;line-height:0}.paper canvas{display:block;width:100%;height:100%}#overlay{position:absolute;inset:0;cursor:crosshair}.control{display:grid;gap:5px;margin-bottom:12px;font-size:13px}.control input,.control select{width:100%;padding:9px;border:1px solid #ccd6e2;border-radius:8px;background:white}.hint{font-size:12px;color:#64748b;line-height:1.5}.status{font-size:13px;color:#2a5c9e;min-height:20px;margin-top:9px;overflow-wrap:anywhere}.danger{color:#ba2834}.annotation{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #edf0f4;padding:6px 0;font-size:12px}.annotation span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dropZone{border:2px dashed #b7c8df;border-radius:9px;padding:15px;text-align:center;color:#526a88;font-size:13px;margin-bottom:12px}#dropZone.over{background:#e2efff;border-color:#2366d1}.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.row>button{flex:1}#progress{width:100%;display:none;margin-top:9px}footer{text-align:center;color:#64748b;font-size:12px;padding:12px 20px 28px}@media(max-width:1100px){main{grid-template-columns:230px minmax(300px,1fr)}.right{grid-column:1/-1}}@media(max-width:700px){main{display:flex;flex-direction:column;padding:10px}.viewer-wrap{min-height:360px;padding:10px}.thumbs{grid-template-columns:repeat(4,minmax(0,1fr));max-height:230px}header{padding:12px}}
+</style>
 </head>
 <body>
-
-<div class="container">
-    <h2>รวมไฟล์ PDF และรูปภาพ 📄🖼️</h2>
-    <p style="color: #666; font-size: 14px; margin-bottom: 20px;">รูปภาพจะถูกจัดให้อยู่ในหน้า A4 อัตโนมัติ เพื่อให้ขนาดไฟล์เท่ากัน รองรับทุกสกุลไฟล์</p>
-    
-    <div class="file-input-wrapper">
-        <input type="file" id="fileInput" accept="application/pdf, image/jpeg, image/png" multiple>
-    </div>
-
-    <div class="file-list" id="fileList"></div>
-
-    <button id="mergeBtn">รวมไฟล์และดาวน์โหลด</button>
-    <div id="status"></div>
-</div>
-
+<header><div><h1>📄 เก้า PDF</h1><small>จัดการหน้า • เพิ่มข้อความ / รูปภาพ / ไฮไลต์ • ส่งออก A4</small></div><div class="row"><button id="undoBtn">↶ ย้อนกลับ</button><button id="redoBtn">↷ ทำซ้ำ</button><button id="exportBtn" class="primary">ดาวน์โหลด PDF</button></div></header>
+<main>
+<section class="panel"><h2>หน้าเอกสาร <span id="count">(0)</span></h2><div id="dropZone">ลาก PDF / JPG / PNG มาวางที่นี่<br>หรือ <button id="addBtn">+ เพิ่มไฟล์</button></div><input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple hidden><div class="toolbar"><button id="deleteBtn">ลบหน้า</button><button id="duplicateBtn">คัดลอก</button><button id="leftBtn">← ย้าย</button><button id="rightBtn">ย้าย →</button><button id="rotateBtn">↻ หมุน</button></div><p class="hint">คลิกหน้าเพื่อเลือก • ลากภาพย่อเพื่อสลับลำดับ • เพิ่มไฟล์ใหม่จะแทรกหลังหน้าที่เลือก</p><div id="thumbs" class="thumbs"></div></section>
+<section class="panel"><div class="viewer-head"><h2 id="pageTitle">ตัวอย่างเอกสาร</h2><div class="row"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button></div></div><div class="viewer-wrap" id="viewerWrap"><div class="paper" id="paper" style="width:420px;height:594px"><canvas id="preview"></canvas><canvas id="overlay"></canvas></div></div><div id="status" class="status" role="status" aria-live="polite">เลือกไฟล์เพื่อเริ่มต้น</div><progress id="progress" max="100" value="0"></progress><button id="cancelBtn" style="display:none;margin-top:8px">ยกเลิกการส่งออก</button></section>
+<section class="panel right"><h2>แก้ไขหน้า</h2><div class="control"><label for="tool">เครื่องมือ (คลิกบนหน้าเพื่อวาง)</label><select id="tool"><option value="select">ดูหน้า / ไม่เพิ่มอะไร</option><option value="text">เพิ่มข้อความ</option><option value="highlight">ไฮไลต์พื้นที่</option><option value="rect">วาดกรอบ</option><option value="image">เพิ่มรูปภาพ</option></select></div><div class="control"><label for="textValue">ข้อความ</label><input id="textValue" value="ข้อความใหม่" maxlength="500"></div><div class="row"><div class="control" style="flex:1"><label for="fontSize">ขนาดตัวอักษร</label><input id="fontSize" type="number" min="8" max="72" value="18"></div><div class="control" style="flex:1"><label for="color">สี</label><input id="color" type="color" value="#1b4d98" style="height:42px;padding:4px"></div></div><div class="control"><label for="shapeWidth">ความกว้างกรอบ/ไฮไลต์ (% ของหน้า)</label><input id="shapeWidth" type="number" min="5" max="95" value="45"></div><div class="control"><label for="shapeHeight">ความสูงกรอบ/ไฮไลต์ (% ของหน้า)</label><input id="shapeHeight" type="number" min="2" max="90" value="7"></div><input type="file" id="stampInput" accept="image/png,image/jpeg" hidden><button id="chooseStamp" style="width:100%">เลือกรูปภาพสำหรับแทรก</button><p class="hint" id="stampName">ยังไม่ได้เลือกรูปภาพ</p><h2 style="margin-top:20px">รายการที่เพิ่มในหน้านี้</h2><div id="annotationList"></div><h2 style="margin-top:20px">ส่งออก</h2><div class="control"><label for="margin">ระยะขอบ A4</label><select id="margin"><option value="0" selected>0 ซม. (คงขนาด A4 เดิม)</option><option value="10">1 ซม.</option><option value="20">2 ซม.</option><option value="30">3 ซม.</option></select></div><div class="control"><label for="outputName">ชื่อไฟล์</label><input id="outputName" value="PDF_Studio_A4"></div><p class="hint">ไฟล์ถูกประมวลผลในเครื่องของคุณ การบันทึกอัตโนมัติใช้ IndexedDB ในเบราว์เซอร์เดียวกัน อาจถูกล้างเมื่อพื้นที่ไม่พอหรืออยู่ในโหมดส่วนตัว</p><button id="clearBtn" class="danger" style="width:100%">ล้างโปรเจกต์ทั้งหมด</button></section>
+</main><footer>หมายเหตุ: เพื่อให้การหมุนหน้าและการแสดงผลตรงกับตัวอย่าง PDF ต้นฉบับจะถูกเรนเดอร์เป็นภาพก่อนส่งออก (ประมาณ 180 DPI) ข้อความเดิมอาจค้นหา/เลือกไม่ได้ และลายเซ็นดิจิทัลเดิมจะไม่คงสภาพ</footer>
 <script>
-    const fileInput = document.getElementById('fileInput');
-    const fileList = document.getElementById('fileList');
-    const mergeBtn = document.getElementById('mergeBtn');
-    const statusDiv = document.getElementById('status');
-
-    fileInput.addEventListener('change', () => {
-        const files = fileInput.files;
-        if (files.length > 0) {
-            let listHtml = '<p style="margin-top:0; font-weight:bold;">ไฟล์ที่เลือก:</p><ul>';
-            for (let i = 0; i < files.length; i++) {
-                listHtml += `<li>${files[i].name}</li>`;
-            }
-            listHtml += '</ul>';
-            fileList.innerHTML = listHtml;
-            fileList.style.display = 'block';
-            statusDiv.textContent = '';
-        } else {
-            fileList.style.display = 'none';
-        }
-    });
-
-    mergeBtn.addEventListener('click', async () => {
-        const files = fileInput.files;
-
-        if (files.length < 2) {
-            alert('กรุณาเลือกไฟล์อย่างน้อย 2 ไฟล์ขึ้นไป');
-            return;
-        }
-
-        try {
-            mergeBtn.disabled = true;
-            statusDiv.style.color = '#007bff';
-            statusDiv.textContent = 'กำลังจัดหน้าและรวมไฟล์... รอหน่อยคนอ้วน';
-
-            const { PDFDocument } = window.PDFLib;
-            const mergedPdf = await PDFDocument.create();
-            
-            const A4_WIDTH = 595.28;
-            const A4_HEIGHT = 841.89;
-
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i];
-                const arrayBuffer = await file.arrayBuffer();
-
-                if (file.type === 'application/pdf') {
-                    // ถ้าเป็น PDF เดิม ก็เอามาต่อปกติ (รักษาสัดส่วนเดิมของ PDF นั้นไว้)
-                    const pdf = await PDFDocument.load(arrayBuffer);
-                    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-                    copiedPages.forEach((page) => mergedPdf.addPage(page));
-                    
-                } else if (file.type === 'image/jpeg' || file.type === 'image/png') {
-                    // ถ้าเป็นรูปภาพ
-                    let image;
-                    if (file.type === 'image/jpeg') {
-                        image = await mergedPdf.embedJpg(arrayBuffer);
-                    } else {
-                        image = await mergedPdf.embedPng(arrayBuffer);
-                    }
-
-                    // ดึงขนาดความกว้าง/สูงดั้งเดิมของรูปภาพ
-                    const imageDims = image.scale(1);
-                    
-                    // คำนวณหาอัตราส่วน (Scale) เพื่อให้รูปพอดีกับ A4 โดยไม่ล้นกระดาษ
-                    // หักขอบออกนิดหน่อย (เช่น ลบ 40) เพื่อให้มีขอบขาวรอบรูปสวยๆ
-                    const scale = Math.min(
-                        (A4_WIDTH - 40) / imageDims.width, 
-                        (A4_HEIGHT - 40) / imageDims.height
-                    );
-                    
-                    const scaledWidth = imageDims.width * scale;
-                    const scaledHeight = imageDims.height * scale;
-                    
-                    // สร้างหน้า A4 ใหม่
-                    const page = mergedPdf.addPage([A4_WIDTH, A4_HEIGHT]);
-                    
-                    // แปะรูปลงไปตรงกลางหน้า A4
-                    page.drawImage(image, {
-                        x: (A4_WIDTH - scaledWidth) / 2,
-                        y: (A4_HEIGHT - scaledHeight) / 2,
-                        width: scaledWidth,
-                        height: scaledHeight,
-                    });
-                }
-            }
-
-            const mergedPdfBytes = await mergedPdf.save();
-
-            const blob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Merged_PDF_${new Date().getTime()}.pdf`; 
-            document.body.appendChild(a);
-            a.click();
-            
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-
-            statusDiv.style.color = 'green';
-            statusDiv.textContent = 'รวมไฟล์เสร็จ หน้ากระดาษรูปภาพเท่ากันแล้ว';
-            
-        } catch (error) {
-            console.error('Error merging:', error);
-            statusDiv.style.color = 'red';
-            statusDiv.textContent = 'เกิดข้อผิดพลาดในการรวมไฟล์';
-        } finally {
-            mergeBtn.disabled = false;
-        }
-    });
+(()=>{'use strict';
+const $=id=>document.getElementById(id), pdfjs=window.pdfjsLib, lib=window.PDFLib;
+if(!pdfjs||!lib){$('status').textContent='โหลดไลบรารีไม่สำเร็จ กรุณาตรวจอินเทอร์เน็ตแล้วรีเฟรช';return;}
+pdfjs.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const A4W=595.28,A4H=841.89;
+let pages=[],assets=new Map(),selected=null,history=[],future=[],zoom=1,stampId=null,busy=false,cancel=false,renderToken=0,saveTimer=null,db=null;
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+const status=(s,error=false)=>{$('status').textContent=s;$('status').classList.toggle('danger',error)};
+const selectedPage=()=>pages.find(p=>p.id===selected);
+const cloneState=()=>({pages:structuredClone(pages),selected});
+function record(){history.push(cloneState());if(history.length>40)history.shift();future=[];updateButtons()}
+function restore(s){pages=structuredClone(s.pages);selected=s.selected;renderAll();scheduleSave()}
+function undo(){if(!history.length||busy)return;future.push(cloneState());restore(history.pop())}
+function redo(){if(!future.length||busy)return;history.push(cloneState());restore(future.pop())}
+function updateButtons(){['undoBtn','redoBtn'].forEach((id,i)=>$(id).disabled=busy||!(i?future:history).length);$('exportBtn').disabled=busy||!pages.length;['deleteBtn','duplicateBtn','rotateBtn','leftBtn','rightBtn'].forEach(id=>$(id).disabled=busy||!selectedPage())}
+const bytes=async f=>new Uint8Array(await f.arrayBuffer());
+const imageURL=async b=>{const blob=new Blob([b]);return await new Promise((resolve,reject)=>{const img=new Image();const u=URL.createObjectURL(blob);img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('รูปภาพเสียหรือไม่รองรับ'))};img.src=u})};
+async function pdfDoc(asset){if(!asset.pdf)asset.pdf=await pdfjs.getDocument({data:asset.bytes.slice(),useSystemFonts:true}).promise;return asset.pdf}
+async function renderSource(page,canvas,scale=1){const asset=assets.get(page.asset);if(!asset)throw Error('ไม่พบไฟล์ต้นฉบับ');const ctx=canvas.getContext('2d');if(asset.type==='pdf'){const doc=await pdfDoc(asset),p=await doc.getPage(page.index+1),vp=p.getViewport({scale,rotation:(p.rotate+page.rotation)%360});canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await p.render({canvasContext:ctx,viewport:vp}).promise}else{const img=await imageURL(asset.bytes);const rot=page.rotation%360,swap=rot%180!==0;canvas.width=Math.max(1,Math.round((swap?img.naturalHeight:img.naturalWidth)*scale));canvas.height=Math.max(1,Math.round((swap?img.naturalWidth:img.naturalHeight)*scale));ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rot*Math.PI/180);ctx.drawImage(img,-img.naturalWidth*scale/2,-img.naturalHeight*scale/2,img.naturalWidth*scale,img.naturalHeight*scale);ctx.restore()}}
+function drawAnnotations(ctx,w,h,items){for(const a of items){const x=a.x*w,y=a.y*h;ctx.save();if(a.type==='text'){ctx.fillStyle=a.color;ctx.font=`${Math.max(8,a.size*w/595)}px sans-serif`;ctx.textBaseline='top';a.text.split('\n').forEach((line,i)=>ctx.fillText(line,x,y+i*a.size*w/595*1.25,w-x))}else if(a.type==='highlight'||a.type==='rect'){const aw=Math.min(a.w*w,w-x),ah=Math.min(a.h*h,h-y);if(a.type==='highlight'){ctx.globalAlpha=.30;ctx.fillStyle=a.color;ctx.fillRect(x,y,aw,ah)}else{ctx.strokeStyle=a.color;ctx.lineWidth=Math.max(2,w/250);ctx.strokeRect(x,y,aw,ah)}}else if(a.type==='image'&&assets.has(a.asset)){/* image annotations rendered asynchronously separately */}ctx.restore()}}
+async function drawStamps(ctx,w,h,items){for(const a of items.filter(x=>x.type==='image')){const asset=assets.get(a.asset);if(!asset)continue;try{const img=await imageURL(asset.bytes);ctx.drawImage(img,a.x*w,a.y*h,Math.min(a.w*w,w-a.x*w),Math.min(a.h*h,h-a.y*h))}catch(e){console.warn(e)}}}
+async function composite(page,canvas,scale){await renderSource(page,canvas,scale);const ctx=canvas.getContext('2d');drawAnnotations(ctx,canvas.width,canvas.height,page.annotations);await drawStamps(ctx,canvas.width,canvas.height,page.annotations)}
+async function renderPreview(){const page=selectedPage(),token=++renderToken,canvas=$('preview'),paper=$('paper');if(!page){paper.style.display='none';$('pageTitle').textContent='ตัวอย่างเอกสาร';return}paper.style.display='inline-block';$('pageTitle').textContent=`หน้า ${pages.indexOf(page)+1} / ${pages.length}`;try{const tmp=document.createElement('canvas');await composite(page,tmp,1.3);if(token!==renderToken)return;canvas.width=tmp.width;canvas.height=tmp.height;canvas.getContext('2d').drawImage(tmp,0,0);const maxW=Math.min(520,$('viewerWrap').clientWidth-36);const ratio=tmp.height/tmp.width;paper.style.width=(maxW*zoom)+'px';paper.style.height=(maxW*zoom*ratio)+'px';const over=$('overlay');over.width=tmp.width;over.height=tmp.height;over.getContext('2d').clearRect(0,0)}catch(e){if(token===renderToken)status('แสดงตัวอย่างไม่ได้: '+e.message,true)}}
+async function renderThumbs(){const container=$('thumbs');container.replaceChildren();$('count').textContent=`(${pages.length})`;for(const [i,p] of pages.entries()){const el=document.createElement('div');el.className='thumb'+(p.id===selected?' selected':'');el.draggable=true;el.dataset.id=p.id;const cv=document.createElement('canvas');const index=document.createElement('div');index.className='index';index.textContent=`หน้า ${i+1}`;const name=document.createElement('div');name.className='name';name.textContent=assets.get(p.asset)?.name||'ไม่ทราบชื่อ';el.append(cv,index,name);el.addEventListener('click',()=>{selected=p.id;renderAll()});el.addEventListener('dragstart',e=>{e.dataTransfer.setData('application/x-pdfstudio-page',p.id);el.classList.add('dragging')});el.addEventListener('dragend',()=>el.classList.remove('dragging'));el.addEventListener('dragover',e=>e.preventDefault());el.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();const id=e.dataTransfer.getData('application/x-pdfstudio-page');if(!id||id===p.id)return;const from=pages.findIndex(x=>x.id===id),to=pages.findIndex(x=>x.id===p.id);if(from<0||to<0)return;record();pages.splice(to,0,pages.splice(from,1)[0]);renderAll();scheduleSave()});container.append(el);(async()=>{try{await composite(p,cv,.22)}catch(e){console.warn('Thumbnail:',e)}})()}}
+function renderAnnotations(){const box=$('annotationList');box.replaceChildren();const p=selectedPage();if(!p)return;for(const [i,a] of p.annotations.entries()){const row=document.createElement('div');row.className='annotation';const span=document.createElement('span');span.textContent=({text:'ข้อความ: '+a.text,highlight:'ไฮไลต์',rect:'กรอบ',image:'รูปภาพ'})[a.type]||a.type;const btn=document.createElement('button');btn.textContent='ลบ';btn.addEventListener('click',()=>{record();p.annotations.splice(i,1);renderAll();scheduleSave()});row.append(span,btn);box.append(row)}}
+function renderAll(){updateButtons();renderThumbs();renderPreview();renderAnnotations()}
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveProject,600)}
+function openDB(){return new Promise((res,rej)=>{const req=indexedDB.open('pdf-studio-local-v1',1);req.onupgradeneeded=()=>{req.result.createObjectStore('data')};req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)})}
+function dbPut(k,v){return new Promise((res,rej)=>{const t=db.transaction('data','readwrite'),r=t.objectStore('data').put(v,k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+function dbGet(k){return new Promise((res,rej)=>{const r=db.transaction('data').objectStore('data').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function saveProject(){if(!db)return;try{await dbPut('project',{pages,selected,margin:$('margin').value,name:$('outputName').value,stampId,assets:[...assets].map(([id,a])=>({id,name:a.name,type:a.type,bytes:a.bytes}))});status('บันทึกโปรเจกต์ในเบราว์เซอร์แล้ว')}catch(e){status('บันทึกอัตโนมัติไม่สำเร็จ (พื้นที่เก็บข้อมูลอาจเต็ม)',true)}}
+async function loadProject(){try{db=await openDB();const p=await dbGet('project');if(!p)return;pages=p.pages||[];selected=p.selected;assets=new Map((p.assets||[]).map(a=>[a.id,{...a,bytes:new Uint8Array(a.bytes)}]));$('margin').value=p.margin??'0';$('outputName').value=p.name||'PDF_Studio_A4';stampId=p.stampId;renderAll();status('กู้คืนโปรเจกต์ที่บันทึกไว้แล้ว')}catch(e){status('ไม่สามารถใช้การบันทึกอัตโนมัติในเบราว์เซอร์นี้',true)}}
+async function importFiles(files){if(busy)return;const list=[...files];if(!list.length)return;const newPages=[],newAssets=[];for(const file of list){try{const b=await bytes(file);const sig=Array.from(b.slice(0,5));let type;if(sig[0]===37&&sig[1]===80&&sig[2]===68&&sig[3]===70&&sig[4]===45)type='pdf';else if(b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71)type='png';else if(b[0]===255&&b[1]===216)type='jpg';else throw Error('ไม่รองรับประเภทไฟล์');const id=uid(),a={id,name:file.name,type,bytes:b};if(type==='pdf'){const doc=await pdfjs.getDocument({data:b.slice()}).promise;const count=doc.numPages;await doc.destroy();for(let i=0;i<count;i++)newPages.push({id:uid(),asset:id,index:i,rotation:0,annotations:[]})}else{await imageURL(b);newPages.push({id:uid(),asset:id,index:0,rotation:0,annotations:[]})}newAssets.push(a)}catch(e){status(`ไม่สามารถเพิ่ม ${file.name}: ${e.message}`,true)}}if(!newPages.length)return;record();for(const a of newAssets)assets.set(a.id,a);const at=pages.findIndex(p=>p.id===selected);pages.splice(at<0?pages.length:at+1,0,...newPages);selected=newPages[0].id;renderAll();scheduleSave();status(`เพิ่มสำเร็จ ${newPages.length} หน้า`)}
+function edit(fn){if(busy||!selectedPage())return;record();fn();renderAll();scheduleSave()}
+$('addBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{importFiles(e.target.files);e.target.value=''};
+const drop=$('dropZone');drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');importFiles(e.dataTransfer.files)};
+$('deleteBtn').onclick=()=>edit(()=>{const i=pages.findIndex(p=>p.id===selected);pages.splice(i,1);selected=pages[Math.min(i,pages.length-1)]?.id||null});
+$('duplicateBtn').onclick=()=>edit(()=>{const i=pages.findIndex(p=>p.id===selected),p=structuredClone(pages[i]);p.id=uid();pages.splice(i+1,0,p);selected=p.id});
+$('rotateBtn').onclick=()=>edit(()=>selectedPage().rotation=(selectedPage().rotation+90)%360);
+for(const [id,dir] of [['leftBtn',-1],['rightBtn',1]])$(id).onclick=()=>{const i=pages.findIndex(p=>p.id===selected);if(i+dir<0||i+dir>=pages.length)return;edit(()=>{[pages[i],pages[i+dir]]=[pages[i+dir],pages[i]]})};
+$('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
+$('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.25);$('zoomLabel').textContent=Math.round(zoom*100)+'%';renderPreview()};$('zoomOut').onclick=()=>{zoom=Math.max(.5,zoom-.25);$('zoomLabel').textContent=Math.round(zoom*100)+'%';renderPreview()};
+$('chooseStamp').onclick=()=>$('stampInput').click();$('stampInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await bytes(f);await imageURL(b);stampId=uid();assets.set(stampId,{id:stampId,name:f.name,type:'stamp',bytes:b});$('stampName').textContent=f.name;$('tool').value='image';scheduleSave()}catch(err){status(err.message,true)}e.target.value=''};
+$('overlay').onclick=e=>{const p=selectedPage(),tool=$('tool').value;if(!p||tool==='select'||busy)return;const r=$('overlay').getBoundingClientRect(),x=Math.max(0,Math.min(.98,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(.98,(e.clientY-r.top)/r.height));const w=Math.min(Number($('shapeWidth').value)/100,1-x),h=Math.min(Number($('shapeHeight').value)/100,1-y),color=$('color').value;let a;if(tool==='text'){const text=$('textValue').value.trim();if(!text)return status('กรุณากรอกข้อความ',true);a={type:'text',x,y,text,size:Math.min(72,Math.max(8,Number($('fontSize').value)||18)),color}}else if(tool==='image'){if(!stampId)return status('กรุณาเลือกรูปภาพก่อน',true);a={type:'image',x,y,w,h:Math.max(h,.12),asset:stampId}}else a={type:tool,x,y,w,h,color};edit(()=>p.annotations.push(a))};
+$('margin').onchange=scheduleSave;$('outputName').oninput=scheduleSave;
+$('clearBtn').onclick=()=>{if(!confirm('ล้างโปรเจกต์และไฟล์ที่บันทึกไว้ในเบราว์เซอร์ทั้งหมด?'))return;pages=[];assets.clear();selected=null;history=[];future=[];stampId=null;renderAll();scheduleSave();status('ล้างโปรเจกต์แล้ว')};
+$('cancelBtn').onclick=()=>{cancel=true;status('กำลังยกเลิกหลังจากประมวลผลหน้าปัจจุบัน...')};
+$('exportBtn').onclick=async()=>{if(!pages.length||busy)return;busy=true;cancel=false;updateButtons();$('cancelBtn').style.display='block';$('progress').style.display='block';$('progress').value=0;let url;try{const doc=await lib.PDFDocument.create(),margin=Number($('margin').value)*28.3464567,innerW=A4W-2*margin,innerH=A4H-2*margin;if(innerW<=0||innerH<=0)throw Error('ระยะขอบมากเกินไป');for(let i=0;i<pages.length;i++){if(cancel)throw Error('ยกเลิกโดยผู้ใช้');status(`กำลังสร้างหน้า ${i+1} / ${pages.length}`);await new Promise(r=>setTimeout(r,0));const source=document.createElement('canvas');await composite(pages[i],source,2.5);const png=await new Promise((resolve,reject)=>source.toBlob(b=>b?resolve(b):reject(Error('แปลงหน้าเป็นรูปไม่ได้')),'image/png'));const image=await doc.embedPng(await png.arrayBuffer());const factor=Math.min(innerW/image.width,innerH/image.height);const w=image.width*factor,h=image.height*factor;const page=doc.addPage([A4W,A4H]);page.drawImage(image,{x:(A4W-w)/2,y:(A4H-h)/2,width:w,height:h});$('progress').value=(i+1)/pages.length*90}if(cancel)throw Error('ยกเลิกโดยผู้ใช้');status('กำลังบันทึก PDF...');const result=await doc.save();const blob=new Blob([result],{type:'application/pdf'});url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=($('outputName').value.trim().replace(/[\\/:*?"<>|]/g,'_')||'PDF_Studio_A4')+'.pdf';document.body.append(link);link.click();link.remove();$('progress').value=100;status(`สร้าง PDF สำเร็จ ${pages.length} หน้า (A4 ทุกหน้า)`)}catch(e){status(e.message==='ยกเลิกโดยผู้ใช้'?'ยกเลิกการส่งออกแล้ว':'ส่งออกไม่สำเร็จ: '+e.message,true)}finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);busy=false;$('cancelBtn').style.display='none';$('progress').style.display='none';updateButtons()}};
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
+renderAll();loadProject();
+})();
 </script>
-
-</body>
-</html>
+</body></html>
