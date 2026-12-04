@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>แก้ไขไฟล์ สร้างโดย เก้าICT jaaa</title>
+<title>PDF Studio — จัดการและแก้ไข PDF</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
@@ -10,12 +10,12 @@
 </style>
 </head>
 <body>
-<header><div><h1>📄 เก้า PDF</h1><small>จัดการหน้า • เพิ่มข้อความ / รูปภาพ / ไฮไลต์ • ส่งออก A4</small></div><div class="row"><button id="undoBtn">↶ ย้อนกลับ</button><button id="redoBtn">↷ ทำซ้ำ</button><button id="exportBtn" class="primary">ดาวน์โหลด PDF</button></div></header>
+<header><div><h1>📄 PDF Studio</h1><small>จัดการหน้า • เพิ่มข้อความ / รูปภาพ / ไฮไลต์ • ส่งออก A4</small></div><div class="row"><button id="undoBtn">↶ ย้อนกลับ</button><button id="redoBtn">↷ ทำซ้ำ</button><button id="exportBtn" class="primary">ดาวน์โหลด PDF</button></div></header>
 <main>
 <section class="panel"><h2>หน้าเอกสาร <span id="count">(0)</span></h2><div id="dropZone">ลาก PDF / JPG / PNG มาวางที่นี่<br>หรือ <button id="addBtn">+ เพิ่มไฟล์</button></div><input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" multiple hidden><div class="toolbar"><button id="deleteBtn">ลบหน้า</button><button id="duplicateBtn">คัดลอก</button><button id="leftBtn">← ย้าย</button><button id="rightBtn">ย้าย →</button><button id="rotateBtn">↻ หมุน</button></div><p class="hint">คลิกหน้าเพื่อเลือก • ลากภาพย่อเพื่อสลับลำดับ • เพิ่มไฟล์ใหม่จะแทรกหลังหน้าที่เลือก</p><div id="thumbs" class="thumbs"></div></section>
 <section class="panel"><div class="viewer-head"><h2 id="pageTitle">ตัวอย่างเอกสาร</h2><div class="row"><button id="zoomOut">−</button><span id="zoomLabel">100%</span><button id="zoomIn">+</button></div></div><div class="viewer-wrap" id="viewerWrap"><div class="paper" id="paper" style="width:420px;height:594px"><canvas id="preview"></canvas><canvas id="overlay"></canvas></div></div><div id="status" class="status" role="status" aria-live="polite">เลือกไฟล์เพื่อเริ่มต้น</div><progress id="progress" max="100" value="0"></progress><button id="cancelBtn" style="display:none;margin-top:8px">ยกเลิกการส่งออก</button></section>
-<section class="panel right"><h2>แก้ไขหน้า</h2><div class="control"><label for="tool">เครื่องมือ (คลิกบนหน้าเพื่อวาง)</label><select id="tool"><option value="select">ดูหน้า / ไม่เพิ่มอะไร</option><option value="text">เพิ่มข้อความ</option><option value="highlight">ไฮไลต์พื้นที่</option><option value="rect">วาดกรอบ</option><option value="image">เพิ่มรูปภาพ</option></select></div><div class="control"><label for="textValue">ข้อความ</label><input id="textValue" value="ข้อความใหม่" maxlength="500"></div><div class="row"><div class="control" style="flex:1"><label for="fontSize">ขนาดตัวอักษร</label><input id="fontSize" type="number" min="8" max="72" value="18"></div><div class="control" style="flex:1"><label for="color">สี</label><input id="color" type="color" value="#1b4d98" style="height:42px;padding:4px"></div></div><div class="control"><label for="shapeWidth">ความกว้างกรอบ/ไฮไลต์ (% ของหน้า)</label><input id="shapeWidth" type="number" min="5" max="95" value="45"></div><div class="control"><label for="shapeHeight">ความสูงกรอบ/ไฮไลต์ (% ของหน้า)</label><input id="shapeHeight" type="number" min="2" max="90" value="7"></div><input type="file" id="stampInput" accept="image/png,image/jpeg" hidden><button id="chooseStamp" style="width:100%">เลือกรูปภาพสำหรับแทรก</button><p class="hint" id="stampName">ยังไม่ได้เลือกรูปภาพ</p><h2 style="margin-top:20px">รายการที่เพิ่มในหน้านี้</h2><div id="annotationList"></div><h2 style="margin-top:20px">ส่งออก</h2><div class="control"><label for="margin">ระยะขอบ A4</label><select id="margin"><option value="0" selected>0 ซม. (คงขนาด A4 เดิม)</option><option value="10">1 ซม.</option><option value="20">2 ซม.</option><option value="30">3 ซม.</option></select></div><div class="control"><label for="outputName">ชื่อไฟล์</label><input id="outputName" value="PDF_Studio_A4"></div><p class="hint">ไฟล์ถูกประมวลผลในเครื่องของคุณ การบันทึกอัตโนมัติใช้ IndexedDB ในเบราว์เซอร์เดียวกัน อาจถูกล้างเมื่อพื้นที่ไม่พอหรืออยู่ในโหมดส่วนตัว</p><button id="clearBtn" class="danger" style="width:100%">ล้างโปรเจกต์ทั้งหมด</button></section>
-</main><footer>หมายเหตุ: เพื่อให้การหมุนหน้าและการแสดงผลตรงกับตัวอย่าง PDF ต้นฉบับจะถูกเรนเดอร์เป็นภาพก่อนส่งออก (ประมาณ 180 DPI) ข้อความเดิมอาจค้นหา/เลือกไม่ได้ และลายเซ็นดิจิทัลเดิมจะไม่คงสภาพ</footer>
+<section class="panel right"><h2>แก้ไขหน้า</h2><div class="control"><label for="tool">เครื่องมือ (คลิกบนหน้าเพื่อวาง)</label><select id="tool"><option value="select">ดูหน้า / ไม่เพิ่มอะไร</option><option value="text">เพิ่มข้อความ</option><option value="highlight">ไฮไลต์พื้นที่</option><option value="rect">วาดกรอบ</option><option value="image">เพิ่มรูปภาพ</option></select></div><div class="control"><label for="textValue">ข้อความ</label><input id="textValue" value="ข้อความใหม่" maxlength="500"></div><div class="row"><div class="control" style="flex:1"><label for="fontSize">ขนาดตัวอักษร</label><input id="fontSize" type="number" min="8" max="72" value="18"></div><div class="control" style="flex:1"><label for="color">สี</label><input id="color" type="color" value="#1b4d98" style="height:42px;padding:4px"></div></div><div class="control"><label for="shapeWidth">ความกว้างกรอบ/ไฮไลต์ (% ของหน้า)</label><input id="shapeWidth" type="number" min="5" max="95" value="45"></div><div class="control"><label for="shapeHeight">ความสูงกรอบ/ไฮไลต์ (% ของหน้า)</label><input id="shapeHeight" type="number" min="2" max="90" value="7"></div><input type="file" id="stampInput" accept="image/png,image/jpeg" hidden><button id="chooseStamp" style="width:100%">เลือกรูปภาพสำหรับแทรก</button><p class="hint" id="stampName">ยังไม่ได้เลือกรูปภาพ</p><h2 style="margin-top:20px">รายการที่เพิ่มในหน้านี้</h2><div id="annotationList"></div><h2 style="margin-top:20px">ส่งออก</h2><div class="control"><label for="margin">ระยะขอบ A4</label><select id="margin"><option value="0" selected>0 ซม. (คงขนาด A4 เดิม)</option><option value="10">1 ซม.</option><option value="20">2 ซม.</option><option value="30">3 ซม.</option></select></div><div class="control"><label for="exportQuality">คุณภาพ / การบีบอัดตอนดาวน์โหลด</label><select id="exportQuality"><option value="original">คุณภาพสูงสุด — 200 DPI, PNG (ไฟล์ใหญ่)</option><option value="balanced" selected>สมดุล (แนะนำ) — 150 DPI, JPEG 75%</option><option value="small">ไฟล์ขนาดเล็ก — 110 DPI, JPEG 55%</option><option value="tiny">เล็กที่สุด — 85 DPI, JPEG 40%</option></select></div><p class="hint">โหมด JPEG ช่วยลดขนาดภาพสแกน/รูปถ่าย แต่ข้อความและภาพอาจสูญเสียความคมชัด ส่วนโหมด PNG ไม่สูญเสียคุณภาพจากการบีบอัดภาพ</p><div class="control"><label for="outputName">ชื่อไฟล์</label><input id="outputName" value="PDF_Studio_A4"></div><p class="hint">ไฟล์ถูกประมวลผลในเครื่องของคุณ การบันทึกอัตโนมัติใช้ IndexedDB ในเบราว์เซอร์เดียวกัน อาจถูกล้างเมื่อพื้นที่ไม่พอหรืออยู่ในโหมดส่วนตัว</p><button id="clearBtn" class="danger" style="width:100%">ล้างโปรเจกต์ทั้งหมด</button></section>
+</main><footer>หมายเหตุ: เพื่อให้การหมุนหน้าและการแสดงผลตรงกับตัวอย่าง PDF ต้นฉบับจะถูกเรนเดอร์เป็นภาพก่อนส่งออกตามระดับคุณภาพที่เลือก ข้อความเดิมอาจค้นหา/เลือกไม่ได้ และลายเซ็นดิจิทัลเดิมจะไม่คงสภาพ</footer>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), pdfjs=window.pdfjsLib, lib=window.PDFLib;
@@ -47,8 +47,8 @@ function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveProject
 function openDB(){return new Promise((res,rej)=>{const req=indexedDB.open('pdf-studio-local-v1',1);req.onupgradeneeded=()=>{req.result.createObjectStore('data')};req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)})}
 function dbPut(k,v){return new Promise((res,rej)=>{const t=db.transaction('data','readwrite'),r=t.objectStore('data').put(v,k);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
 function dbGet(k){return new Promise((res,rej)=>{const r=db.transaction('data').objectStore('data').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function saveProject(){if(!db)return;try{await dbPut('project',{pages,selected,margin:$('margin').value,name:$('outputName').value,stampId,assets:[...assets].map(([id,a])=>({id,name:a.name,type:a.type,bytes:a.bytes}))});status('บันทึกโปรเจกต์ในเบราว์เซอร์แล้ว')}catch(e){status('บันทึกอัตโนมัติไม่สำเร็จ (พื้นที่เก็บข้อมูลอาจเต็ม)',true)}}
-async function loadProject(){try{db=await openDB();const p=await dbGet('project');if(!p)return;pages=p.pages||[];selected=p.selected;assets=new Map((p.assets||[]).map(a=>[a.id,{...a,bytes:new Uint8Array(a.bytes)}]));$('margin').value=p.margin??'0';$('outputName').value=p.name||'PDF_Studio_A4';stampId=p.stampId;renderAll();status('กู้คืนโปรเจกต์ที่บันทึกไว้แล้ว')}catch(e){status('ไม่สามารถใช้การบันทึกอัตโนมัติในเบราว์เซอร์นี้',true)}}
+async function saveProject(){if(!db)return;try{await dbPut('project',{pages,selected,margin:$('margin').value,quality:$('exportQuality').value,name:$('outputName').value,stampId,assets:[...assets].map(([id,a])=>({id,name:a.name,type:a.type,bytes:a.bytes}))});status('บันทึกโปรเจกต์ในเบราว์เซอร์แล้ว')}catch(e){status('บันทึกอัตโนมัติไม่สำเร็จ (พื้นที่เก็บข้อมูลอาจเต็ม)',true)}}
+async function loadProject(){try{db=await openDB();const p=await dbGet('project');if(!p)return;pages=p.pages||[];selected=p.selected;assets=new Map((p.assets||[]).map(a=>[a.id,{...a,bytes:new Uint8Array(a.bytes)}]));$('margin').value=p.margin??'0';$('exportQuality').value=['original','balanced','small','tiny'].includes(p.quality)?p.quality:'balanced';$('outputName').value=p.name||'PDF_Studio_A4';stampId=p.stampId;renderAll();status('กู้คืนโปรเจกต์ที่บันทึกไว้แล้ว')}catch(e){status('ไม่สามารถใช้การบันทึกอัตโนมัติในเบราว์เซอร์นี้',true)}}
 async function importFiles(files){if(busy)return;const list=[...files];if(!list.length)return;const newPages=[],newAssets=[];for(const file of list){try{const b=await bytes(file);const sig=Array.from(b.slice(0,5));let type;if(sig[0]===37&&sig[1]===80&&sig[2]===68&&sig[3]===70&&sig[4]===45)type='pdf';else if(b[0]===137&&b[1]===80&&b[2]===78&&b[3]===71)type='png';else if(b[0]===255&&b[1]===216)type='jpg';else throw Error('ไม่รองรับประเภทไฟล์');const id=uid(),a={id,name:file.name,type,bytes:b};if(type==='pdf'){const doc=await pdfjs.getDocument({data:b.slice()}).promise;const count=doc.numPages;await doc.destroy();for(let i=0;i<count;i++)newPages.push({id:uid(),asset:id,index:i,rotation:0,annotations:[]})}else{await imageURL(b);newPages.push({id:uid(),asset:id,index:0,rotation:0,annotations:[]})}newAssets.push(a)}catch(e){status(`ไม่สามารถเพิ่ม ${file.name}: ${e.message}`,true)}}if(!newPages.length)return;record();for(const a of newAssets)assets.set(a.id,a);const at=pages.findIndex(p=>p.id===selected);pages.splice(at<0?pages.length:at+1,0,...newPages);selected=newPages[0].id;renderAll();scheduleSave();status(`เพิ่มสำเร็จ ${newPages.length} หน้า`)}
 function edit(fn){if(busy||!selectedPage())return;record();fn();renderAll();scheduleSave()}
 $('addBtn').onclick=()=>$('fileInput').click();$('fileInput').onchange=e=>{importFiles(e.target.files);e.target.value=''};
@@ -61,10 +61,80 @@ $('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
 $('zoomIn').onclick=()=>{zoom=Math.min(2.5,zoom+.25);$('zoomLabel').textContent=Math.round(zoom*100)+'%';renderPreview()};$('zoomOut').onclick=()=>{zoom=Math.max(.5,zoom-.25);$('zoomLabel').textContent=Math.round(zoom*100)+'%';renderPreview()};
 $('chooseStamp').onclick=()=>$('stampInput').click();$('stampInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await bytes(f);await imageURL(b);stampId=uid();assets.set(stampId,{id:stampId,name:f.name,type:'stamp',bytes:b});$('stampName').textContent=f.name;$('tool').value='image';scheduleSave()}catch(err){status(err.message,true)}e.target.value=''};
 $('overlay').onclick=e=>{const p=selectedPage(),tool=$('tool').value;if(!p||tool==='select'||busy)return;const r=$('overlay').getBoundingClientRect(),x=Math.max(0,Math.min(.98,(e.clientX-r.left)/r.width)),y=Math.max(0,Math.min(.98,(e.clientY-r.top)/r.height));const w=Math.min(Number($('shapeWidth').value)/100,1-x),h=Math.min(Number($('shapeHeight').value)/100,1-y),color=$('color').value;let a;if(tool==='text'){const text=$('textValue').value.trim();if(!text)return status('กรุณากรอกข้อความ',true);a={type:'text',x,y,text,size:Math.min(72,Math.max(8,Number($('fontSize').value)||18)),color}}else if(tool==='image'){if(!stampId)return status('กรุณาเลือกรูปภาพก่อน',true);a={type:'image',x,y,w,h:Math.max(h,.12),asset:stampId}}else a={type:tool,x,y,w,h,color};edit(()=>p.annotations.push(a))};
-$('margin').onchange=scheduleSave;$('outputName').oninput=scheduleSave;
+$('margin').onchange=scheduleSave;$('exportQuality').onchange=scheduleSave;$('outputName').oninput=scheduleSave;
 $('clearBtn').onclick=()=>{if(!confirm('ล้างโปรเจกต์และไฟล์ที่บันทึกไว้ในเบราว์เซอร์ทั้งหมด?'))return;pages=[];assets.clear();selected=null;history=[];future=[];stampId=null;renderAll();scheduleSave();status('ล้างโปรเจกต์แล้ว')};
 $('cancelBtn').onclick=()=>{cancel=true;status('กำลังยกเลิกหลังจากประมวลผลหน้าปัจจุบัน...')};
-$('exportBtn').onclick=async()=>{if(!pages.length||busy)return;busy=true;cancel=false;updateButtons();$('cancelBtn').style.display='block';$('progress').style.display='block';$('progress').value=0;let url;try{const doc=await lib.PDFDocument.create(),margin=Number($('margin').value)*28.3464567,innerW=A4W-2*margin,innerH=A4H-2*margin;if(innerW<=0||innerH<=0)throw Error('ระยะขอบมากเกินไป');for(let i=0;i<pages.length;i++){if(cancel)throw Error('ยกเลิกโดยผู้ใช้');status(`กำลังสร้างหน้า ${i+1} / ${pages.length}`);await new Promise(r=>setTimeout(r,0));const source=document.createElement('canvas');await composite(pages[i],source,2.5);const png=await new Promise((resolve,reject)=>source.toBlob(b=>b?resolve(b):reject(Error('แปลงหน้าเป็นรูปไม่ได้')),'image/png'));const image=await doc.embedPng(await png.arrayBuffer());const factor=Math.min(innerW/image.width,innerH/image.height);const w=image.width*factor,h=image.height*factor;const page=doc.addPage([A4W,A4H]);page.drawImage(image,{x:(A4W-w)/2,y:(A4H-h)/2,width:w,height:h});$('progress').value=(i+1)/pages.length*90}if(cancel)throw Error('ยกเลิกโดยผู้ใช้');status('กำลังบันทึก PDF...');const result=await doc.save();const blob=new Blob([result],{type:'application/pdf'});url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=($('outputName').value.trim().replace(/[\\/:*?"<>|]/g,'_')||'PDF_Studio_A4')+'.pdf';document.body.append(link);link.click();link.remove();$('progress').value=100;status(`สร้าง PDF สำเร็จ ${pages.length} หน้า (A4 ทุกหน้า)`)}catch(e){status(e.message==='ยกเลิกโดยผู้ใช้'?'ยกเลิกการส่งออกแล้ว':'ส่งออกไม่สำเร็จ: '+e.message,true)}finally{if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);busy=false;$('cancelBtn').style.display='none';$('progress').style.display='none';updateButtons()}};
+// Render at the selected output DPI, keeping the entire source inside A4.
+// The PDF page dimensions are measured at PDF.js scale=1 (CSS pixels at 96 dpi).
+const exportModes={original:{dpi:200,format:'png',quality:1},balanced:{dpi:150,format:'jpeg',quality:.75},small:{dpi:110,format:'jpeg',quality:.55},tiny:{dpi:85,format:'jpeg',quality:.40}};
+async function outputScale(page,dpi,innerW,innerH){
+  const asset=assets.get(page.asset);let w,h;
+  if(asset.type==='pdf'){
+    const doc=await pdfDoc(asset),p=await doc.getPage(page.index+1);
+    const vp=p.getViewport({scale:1,rotation:(p.rotate+page.rotation)%360});w=vp.width;h=vp.height;
+  }else{
+    const img=await imageURL(asset.bytes);const swap=page.rotation%180!==0;
+    w=swap?img.naturalHeight:img.naturalWidth;h=swap?img.naturalWidth:img.naturalHeight;
+  }
+  if(!(w>0&&h>0))throw Error('ขนาดหน้าต้นฉบับไม่ถูกต้อง');
+  // Target pixels are based on the *printable content area*, not source size.
+  const targetW=innerW/72*dpi,targetH=innerH/72*dpi;
+  const fit=Math.min(targetW/w,targetH/h);
+  // Prevent canvas dimensions from exceeding a conservative per-page pixel budget.
+  const maxPixels=12000000;
+  return Math.min(fit,Math.sqrt(maxPixels/(w*h)));
+}
+async function canvasBlob(canvas,mime,quality){
+  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('เข้ารหัสรูปภาพไม่สำเร็จ')),mime,quality));
+}
+$('exportBtn').onclick=async()=>{
+  if(!pages.length||busy)return;
+  busy=true;cancel=false;updateButtons();$('cancelBtn').style.display='block';
+  $('progress').style.display='block';$('progress').value=0;
+  let url;
+  try{
+    const mode=exportModes[$('exportQuality').value]||exportModes.balanced;
+    const doc=await lib.PDFDocument.create();
+    const margin=Number($('margin').value)*28.3464567;
+    const innerW=A4W-2*margin,innerH=A4H-2*margin;
+    if(innerW<=0||innerH<=0)throw Error('ระยะขอบมากเกินไป');
+    for(let i=0;i<pages.length;i++){
+      if(cancel)throw Error('ยกเลิกโดยผู้ใช้');
+      status(`กำลังบีบอัดและสร้างหน้า ${i+1} / ${pages.length} (${mode.dpi} DPI)`);
+      await new Promise(r=>setTimeout(r,0));
+      const source=document.createElement('canvas');
+      const scale=await outputScale(pages[i],mode.dpi,innerW,innerH);
+      await composite(pages[i],source,scale);
+      if(cancel)throw Error('ยกเลิกโดยผู้ใช้');
+      const mime=mode.format==='png'?'image/png':'image/jpeg';
+      const blob=await canvasBlob(source,mime,mode.quality);
+      const data=await blob.arrayBuffer();
+      const image=mode.format==='png'?await doc.embedPng(data):await doc.embedJpg(data);
+      const factor=Math.min(innerW/image.width,innerH/image.height);
+      const w=image.width*factor,h=image.height*factor;
+      const page=doc.addPage([A4W,A4H]);
+      page.drawImage(image,{x:(A4W-w)/2,y:(A4H-h)/2,width:w,height:h});
+      source.width=0;source.height=0;
+      $('progress').value=(i+1)/pages.length*90;
+    }
+    if(cancel)throw Error('ยกเลิกโดยผู้ใช้');
+    status('กำลังบันทึก PDF...');
+    const result=await doc.save();
+    if(cancel)throw Error('ยกเลิกโดยผู้ใช้');
+    const blob=new Blob([result],{type:'application/pdf'});
+    url=URL.createObjectURL(blob);
+    const link=document.createElement('a');link.href=url;
+    link.download=($('outputName').value.trim().replace(/[\\/:*?"<>|]/g,'_')||'PDF_Studio_A4')+'.pdf';
+    document.body.append(link);link.click();link.remove();
+    $('progress').value=100;
+    status(`สร้าง PDF สำเร็จ ${pages.length} หน้า (A4, ${mode.dpi} DPI, ${(blob.size/1048576).toFixed(2)} MB)`);
+  }catch(e){
+    status(e.message==='ยกเลิกโดยผู้ใช้'?'ยกเลิกการส่งออกแล้ว':'ส่งออกไม่สำเร็จ: '+e.message,true);
+  }finally{
+    if(url)setTimeout(()=>URL.revokeObjectURL(url),60000);
+    busy=false;$('cancelBtn').style.display='none';$('progress').style.display='none';updateButtons();
+  }
+};
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();e.shiftKey?redo():undo()}});
 renderAll();loadProject();
 })();
